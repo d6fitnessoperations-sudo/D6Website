@@ -134,14 +134,16 @@
       max-width: 1280px;
       margin: 0 auto;
     }
-    /* Figma: a centred 640px block; text column 576px inside 32px padding */
+    /* Figma: a 640px block (originally centred; now left-aligned so the text
+       sits over the empty gym, clear of the athlete on the right);
+       text column 576px inside 32px padding */
     .hero-inner {
       display: flex;
       flex-direction: column;
       gap: 24px;
       width: 640px;
       max-width: 100%;
-      margin: 0 auto;
+      margin: 0;
       padding: 0 32px;
     }
     .badge {
@@ -1087,6 +1089,22 @@
       .car-btn.next { left: calc(50% + 12px); right: auto; }
       .dots { padding-top: 84px; }
     }
+
+    /* ---------- HERO PHOTO: keep the athlete in frame on narrow screens ---------- */
+    /* He stands on the right of a landscape photo; a centred crop shows only empty gym. */
+    @media (max-width: 1100px) {
+      .hero-bg img { object-position: 78% center; }
+    }
+    @media (max-width: 768px) {
+      /* Fade top-to-bottom: face stays bright, text area stays dark */
+      .hero-grad-left {
+        width: 100%;
+        background: linear-gradient(180deg, rgba(17, 19, 21, 0.1) 0%, rgba(17, 19, 21, 0.45) 22%, rgba(17, 19, 21, 0.85) 40%, rgba(17, 19, 21, 0.92) 100%);
+      }
+      /* Start the text below his face */
+      .hero-content { padding-top: 230px; }
+    }
+
     @media (max-width: 480px) {
       .h2 { font-size: 30px; line-height: 1.15; }
       .hero h1 { font-size: 36px; line-height: 1.08; }
